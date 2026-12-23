@@ -564,19 +564,19 @@ const PROJECTS = [
   ]
 },
 {
-      id:'drawings', title:'Drawings', org:'University of Exeter', date:'Jan 2026', dur:'Coursework & Formula Student',
+      id:'drawings', title:'Drawings', org:'University of Exeter', date:'Jun 2026 - Dec 2026', dur:'Coursework & Formula Student',
   cat:['drawings'], label:'Drawings', cover:'image32.png', coverAlt:'Assembly drawing',
   summary:'Part and assembly drawings made to BS 8888 standard for University projects and Formula Student.',
   chips:[],
   tabs:[
             {name:'Drawings', blocks:[
       {t:'thumbs', imgs:[
-        ['image32.png','Assembly drawing'],
-        ['image34.png','Slider drawing'],
-        ['image33.png','Plate drawing'],
-        ['image31.png','Drawing 4'],
-        ['image35.png','Drawing 5'],
-        ['image36.png','Drawing 6']
+        ['image32.png','Slider drawing'],
+        ['image34.png','Plate drawing'],
+        ['image33.png','Assembly drawing'],
+        ['image31.png','Front Mount'],
+        ['image35.png','Rear Mount'],
+        ['image36.png','Top Mount']
       ]}
     ]}
   ]
@@ -610,7 +610,7 @@ document.getElementById('grid').innerHTML = PROJECTS.map(p => `
     </div>
   </button>`).join('');
 
-const TL = [['drawings','Jan 2026'],['tidal','Oct 2025 – Mar 2026'],['winglet','Jun 2026'],['f1','Jun 2026'],['garage','Aug 2026']];
+const TL = [['tidal','Oct 2025 – Mar 2026'],['winglet','Jun 2026'],['f1','Jun 2026'],['drawings','Jun 2026 - Dec 2026'],['garage','Aug 2026']];
 document.getElementById('tl').innerHTML = TL.map(([id,d]) => {
   const p = PROJECTS.find(x => x.id === id);
   return `<button class="tl" data-open="${id}"><div class="d">${d}</div><h4>${p.title}</h4><p>${p.org}</p></button>`;
