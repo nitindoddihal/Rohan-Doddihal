@@ -562,9 +562,10 @@ const PROJECTS = [
   ]
 },
 {
-  id:'drawings', title:'Drawings', org:'University of Exeter', date:'Oct 2026',
+    id:'drawings', title:'Drawings', org:'University of Exeter', date:'Oct 2026', dur:'Coursework',
   cat:['drawings'], label:'Drawings · Tolerancing', cover:'image32.png', coverAlt:'Assembly drawing',
   summary:'Part and assembly drawings to BS 8888 standard.',
+  chips:[],
   tabs:[
     {name:'Part drawings', blocks:[
       {t:'row', imgs:[['image33.png','Slider part drawing']], title:'Component A — brass slider', list:[
@@ -574,6 +575,7 @@ const PROJECTS = [
       {t:'row', imgs:[['image34.png','Plate part drawing']], title:'Component B — slotted plate', list:[
         'Slot width toleranced at <strong>8.5 H9</strong>.',
         'Ra 1.6 surface finish on the milled slot.']}
+    ]}
   ]
 }];
 
