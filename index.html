@@ -102,7 +102,7 @@ section.block{padding:90px 0;border-bottom:1px solid var(--border)}
 .card:hover .card-open svg{transform:translateX(4px)}
 
 /* TIMELINE */
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--accent-line),var(--border))}
 .tl{position:relative;padding-top:34px;text-align:left}
 .tl::before{content:"";position:absolute;top:3px;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
@@ -287,7 +287,7 @@ ul.check li::before{content:"✓";color:var(--green);font-weight:700}
   <div class="wrap">
     <span class="eyebrow"><i></i>Mechanical Engineering · University of Exeter</span>
     <h1>Rohan Doddihal<br><span>Engineering Portfolio</span></h1>
-    <p class="lead">Aero, CFD and hands-on vehicle engineering — from tidal turbines and Formula Student aero to lap-telemetry tools and workshop diagnostics.</p>
+    <p class="lead">Aerodynamics, CFD and hands-on vehicle engineering — from tidal turbines and Formula Student aero to lap-telemetry tools and workshop diagnostics.</p>
     <div class="cta">
       <a href="#projects" class="btn btn-primary">View projects
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -560,9 +560,24 @@ const PROJECTS = [
       d:'Physical inspection confirmed a worn ball joint on the lower arm, causing instability.',
       r:'Removed the failed lower arm using an impact driver and socket set. Fitted a new OEM-spec part, torqued to specification and retested - play eliminated.'}]}
   ]
+},
+{
+  id:'drawings', title:'Drawings', org:'University of Exeter', date:'Oct 2026',
+  cat:['drawings'], label:'Drawings · Tolerancing', cover:'image32.png', coverAlt:'Assembly drawing',
+  summary:'Part and assembly drawings to BS 8888 standard.',
+  tabs:[
+    {name:'Part drawings', blocks:[
+      {t:'row', imgs:[['image33.png','Slider part drawing']], title:'Component A — brass slider', list:[
+        'Turned part with a flange, spigot and through bore.',
+        'Spigot toleranced at <strong>Ø8.5 d9</strong> to run in the slot.',
+        'Ra 1.6 surface finish on the turned slider.']},
+      {t:'row', imgs:[['image34.png','Plate part drawing']], title:'Component B — slotted plate', list:[
+        'Slot width toleranced at <strong>8.5 H9</strong>.',
+        'Ra 1.6 surface finish on the milled slot.']}
+  ]
 }];
 
-const FILTERS = [['all','All'],['cfd','CFD & Aero'],['structures','Structures & FEA'],['testing','Physical testing'],['software','Software'],['hands-on','Hands-on']];
+const FILTERS = [['all','All'],['cfd','CFD & Aero'],['structures','Structures & FEA'],['testing','Physical testing'],['software','Software'],['hands-on','Hands-on'],['drawings','Drawings']];
 
 const SKILLS = [
   ['◇','Simulation & analysis',['ANSYS','SpaceClaim','SolidWorks Simulation','CFD','FEA','Transition SST','Mesh quality control']],
@@ -589,7 +604,7 @@ document.getElementById('grid').innerHTML = PROJECTS.map(p => `
     </div>
   </button>`).join('');
 
-const TL = [['tidal','Sep 2025 – Mar 2026'],['winglet','Feb 2026 - Jun 2026'],['f1','Jun 2026'],['garage','Aug 2026']];
+const TL = [['tidal','Oct 2025 – Mar 2026'],['winglet','Jun 2026'],['f1','Jun 2026'],['garage','Aug 2026'],['drawings','Oct 2026']];
 document.getElementById('tl').innerHTML = TL.map(([id,d]) => {
   const p = PROJECTS.find(x => x.id === id);
   return `<button class="tl" data-open="${id}"><div class="d">${d}</div><h4>${p.title}</h4><p>${p.org}</p></button>`;
