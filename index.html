@@ -562,24 +562,22 @@ const PROJECTS = [
   ]
 },
 {
-    id:'drawings', title:'Drawings', org:'University of Exeter', date:'Oct 2026', dur:'Coursework',
-  cat:['drawings'], label:'Drawings · Tolerancing', cover:'image32.png', coverAlt:'Assembly drawing',
-  summary:'Part and assembly drawings to BS 8888 standard.',
+      id:'drawings', title:'Drawings', org:'University of Exeter', date:'Jan 2026',
+  cat:['drawings'], label:'Drawings', cover:'image32.png', coverAlt:'Assembly drawing',
+  summary:'',
   chips:[],
   tabs:[
-    {name:'Part drawings', blocks:[
-      {t:'row', imgs:[['image33.png','Slider part drawing']], title:'Component A — brass slider', list:[
-        'Turned part with a flange, spigot and through bore.',
-        'Spigot toleranced at <strong>Ø8.5 d9</strong> to run in the slot.',
-        'Ra 1.6 surface finish on the turned slider.']},
-      {t:'row', imgs:[['image34.png','Plate part drawing']], title:'Component B — slotted plate', list:[
-        'Slot width toleranced at <strong>8.5 H9</strong>.',
-        'Ra 1.6 surface finish on the milled slot.']}
+    {name:'Drawings', blocks:[
+      {t:'wide', f:'image32.png', a:'Assembly drawing'},
+      {t:'wide', f:'image34.png', a:'Slider drawing'},
+      {t:'wide', f:'image33.png', a:'Plate drawing'}
+      {t:'wide', f:'image31.png', a:'Plate drawing'}
+      {t:'wide', f:'image35.png', a:'Plate drawing'}
+      {t:'wide', f:'image36.png', a:'Plate drawing'}
     ]}
   ]
 }];
-
-const FILTERS = [['all','All'],['cfd','CFD & Aero'],['structures','Structures & FEA'],['testing','Physical testing'],['software','Software'],['hands-on','Hands-on'],['drawings','Drawings']];
+const FILTERS = [['all','All'],['drawings','Drawings'],['hands-on','Hands-on'],['cfd','CFD & Aero'],['structures','Structures & FEA'],['testing','Physical testing'],['software','Software']];
 
 const SKILLS = [
   ['◇','Simulation & analysis',['ANSYS','SpaceClaim','SolidWorks Simulation','CFD','FEA','Transition SST','Mesh quality control']],
@@ -606,7 +604,7 @@ document.getElementById('grid').innerHTML = PROJECTS.map(p => `
     </div>
   </button>`).join('');
 
-const TL = [['tidal','Oct 2025 – Mar 2026'],['winglet','Jun 2026'],['f1','Jun 2026'],['garage','Aug 2026'],['drawings','Oct 2026']];
+const TL = [['drawings','Jan 2026'],['tidal','Oct 2025 – Mar 2026'],['winglet','Jun 2026'],['f1','Jun 2026'],['garage','Aug 2026']];
 document.getElementById('tl').innerHTML = TL.map(([id,d]) => {
   const p = PROJECTS.find(x => x.id === id);
   return `<button class="tl" data-open="${id}"><div class="d">${d}</div><h4>${p.title}</h4><p>${p.org}</p></button>`;
