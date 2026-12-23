@@ -577,6 +577,8 @@ const PROJECTS = [
     ]}
   ]
 }];
+const ORDER = ['drawings','garage','winglet','f1','tidal'];
+PROJECTS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 const FILTERS = [['all','All'],['drawings','Drawings'],['hands-on','Hands-on'],['cfd','CFD & Aero'],['structures','Structures & FEA'],['testing','Physical testing'],['software','Software']];
 
 const SKILLS = [
