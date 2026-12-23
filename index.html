@@ -232,7 +232,9 @@ ul.check li::before{content:"✓";color:var(--green);font-weight:700}
 .case-link .k{font-family:var(--mono);font-size:11px;color:var(--accent)}
 .case-link h5{font-size:15px;margin:2px 0}
 .case-link p{font-size:12.5px;color:var(--muted)}
-
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.thumbs img,.thumbs .ph{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;transition:.2s}
+.thumbs img:hover{border-color:var(--accent);transform:translateY(-2px)}
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(3,6,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px;cursor:zoom-out}
 .lb.open{display:flex;animation:fade .2s}
@@ -351,10 +353,10 @@ ul.check li::before{content:"✓";color:var(--green);font-weight:700}
             </div>
           </div>
         <div class="ach-side">
-            <div class="ach-tile"><img src="./images/cswa.png" alt="Venturi turbine CAD" data-zoom><div><span class="badge">★ Certification</span><h4>CSWA</h4><p>SolidWorks Certification</p></div></div>
-            <div class="ach-tile"><img src="./images/simulink.png" alt="F1 telemetry dashboard" data-zoom><div><span class="badge">★ Certification</span><h4>MATLAB</h4><p>MATLAB Simulink Certification</p></div></div>
-            <div class="ach-tile"><img src="./images/excode.png" alt="Description" data-zoom><div><span class="badge">★ Certification</span><h4>Python</h4><p>Excode Python Certification</p></div></div>
-            <div class="ach-tile"><img src="./images/onramp.png" alt="Description" data-zoom><div><span class="badge">★ Certification</span><h4>MATLAB</h4><p>MATLAB Onramp Certification</p></div></div>
+            <div class="ach-tile"><img src="./images/cswa.png" alt="CSWA" data-zoom><div><span class="badge">★ Certification</span><h4>CSWA</h4><p>SolidWorks Certification</p></div></div>
+            <div class="ach-tile"><img src="./images/simulink.png" alt="Simulink" data-zoom><div><span class="badge">★ Certification</span><h4>MATLAB</h4><p>MATLAB Simulink Certification</p></div></div>
+            <div class="ach-tile"><img src="./images/excode.png" alt="Excode" data-zoom><div><span class="badge">★ Certification</span><h4>Python</h4><p>Excode Python Certification</p></div></div>
+            <div class="ach-tile"><img src="./images/onramp.png" alt="MATLAB" data-zoom><div><span class="badge">★ Certification</span><h4>MATLAB</h4><p>MATLAB Onramp Certification</p></div></div>
           </div>
         </div>
       </div>
@@ -537,7 +539,7 @@ const PROJECTS = [
   ]
 },
 {
-  id:'garage', title:'Garage Intern', org:'PG MOT Village', date:'Aug 2026', dur:'1 month',
+  id:'garage', title:'Garage Intern', org:'PG MOT Autocare', date:'Aug 2026', dur:'1 month',
   cat:['hands-on'], label:'Industry · Automotive', cover:'cover.jpeg', coverAlt:'Engine bay',
   summary:'Workshop internship diagnosing and repairing customer vehicles - suspension, ignition and cooling faults, taken from symptom to fix.',
   chips:[['4','Case studies'],['OBD','Diagnostics'],['OEM','Spec repairs']],
@@ -562,18 +564,20 @@ const PROJECTS = [
   ]
 },
 {
-      id:'drawings', title:'Drawings', org:'University of Exeter', date:'Jan 2026',
+      id:'drawings', title:'Drawings', org:'University of Exeter', date:'Jan 2026', dur:'Coursework & Formula Student',
   cat:['drawings'], label:'Drawings', cover:'image32.png', coverAlt:'Assembly drawing',
   summary:'Part and assembly drawings made to BS 8888 standard for University projects and Formula Student.',
   chips:[],
   tabs:[
-        {name:'Drawings', blocks:[
-      {t:'wide', f:'image32.png', a:'Assembly drawing'},
-      {t:'wide', f:'image34.png', a:'Slider drawing'},
-      {t:'wide', f:'image33.png', a:'Plate drawing'},
-      {t:'wide', f:'image31.png', a:'Drawing 4'},
-      {t:'wide', f:'image35.png', a:'Drawing 5'},
-      {t:'wide', f:'image36.png', a:'Drawing 6'}
+            {name:'Drawings', blocks:[
+      {t:'thumbs', imgs:[
+        ['image32.png','Assembly drawing'],
+        ['image34.png','Slider drawing'],
+        ['image33.png','Plate drawing'],
+        ['image31.png','Drawing 4'],
+        ['image35.png','Drawing 5'],
+        ['image36.png','Drawing 6']
+      ]}
     ]}
   ]
 }];
@@ -654,6 +658,7 @@ function block(b){
     case 'row': return `<div class="row"><div class="row-media">${b.imgs.map(([f,a]) => img(f,a)).join('')}</div><div class="row-text">${b.title?`<h3>${b.title}</h3>`:''}${ul(b.list)}${b.extra||''}</div></div>`;
     case 'metrics': return `<div class="metrics">${b.items.map(([v,l,hl]) => `<div class="metric${hl?' hl':''}"><div class="mv">${v}</div><div class="ml">${l}</div></div>`).join('')}</div>`;
     case 'wide': return `<div class="wide">${img(b.f,b.a)}</div>`;
+    case 'thumbs': return `<div class="thumbs">${b.imgs.map(([f,a]) => img(f,a)).join('')}</div>`;
     case 'chart': return chart();
     case 'pipe': return `<div class="pipe">${b.steps.map(([k,h,p]) => `<div class="step"><div class="k">${k}</div><h5>${h}</h5><p>${p}</p></div>`).join('')}</div>`;
     case 'case': return `<div class="gallery">${b.imgs.map((f,i) => img(f,`${b.alt} ${i+1}`)).join('')}</div>
